@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يوسف مختار | منصة المشاريع</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b172a;
+            --accent-color: #38bdf8;
+            --text-color: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* شاشة البداية */
+        #intro-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            animation: fadeOutContainer 2.5s forwards 2s;
+        }
+
+        #intro-text-screen {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent-color);
+            border-right: 4px solid var(--accent-color);
+            padding-right: 20px;
+            opacity: 0;
+            animation: fadeInText 1s forwards;
+        }
+
+        @keyframes fadeInText { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeOutContainer { to { opacity: 0; visibility: hidden; } }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            opacity: 0;
+            animation: fadeInMain 1.5s forwards 3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        @keyframes fadeInMain { to { opacity: 1; } }
+
+        .header-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .profile-box img {
+            width: 160px;
+            height: 160px;
+            border-radius: 25px;
+            border: 4px solid var(--accent-color);
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+        }
+
+        .title-box { text-align: right; }
+        .title-box h1 { font-size: 3rem; margin: 0; font-weight: 900; }
+        .title-box p { color: var(--accent-color); font-size: 1.3rem; margin: 5px 0; font-weight: 700; }
+
+        /* القسم الجديد: من هو يوسف مختار */
+        .who-is-youssef {
+            width: 100%;
+            text-align: right;
+            margin-bottom: 25px;
+            padding-right: 10px;
+        }
+
+        .who-is-youssef h2 {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin: 0;
+            opacity: 0.8;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .who-is-youssef p {
+            font-size: 1.2rem;
+            margin: 10px 0 0 0;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        /* شبكة مجالات العمل */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .work-card {
+            background: rgba(30, 41, 59, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            border-right: 5px solid var(--accent-color);
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .work-card:hover {
+            background: rgba(56, 189, 248, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .work-card h3 { font-size: 1.5rem; margin: 0; color: var(--accent-color); }
+        .work-card p { font-size: 1.05rem; color: #94a3b8; margin-top: 12px; line-height: 1.7; }
+
+        .btn-start {
+            margin-top: 50px;
+            padding: 18px 70px;
+            background: var(--accent-color);
+            color: var(--bg-color);
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            transition: 0.3s;
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-start:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div id="intro-text-screen">جاري تحميل نظام يوسف مختار...</div>
+    </div>
+
+    <div class="main-content">
+        <div class="header-section">
+            <div class="profile-box">
+                <img src="youssef.jpeg" alt="يوسف">
+            </div>
+            <div class="title-box">
+                <h1>يوسف مختار</h1>
+                <p>طالب بمدرسة طوخ الثانوية المشتركة</p>
+            </div>
+        </div>
+
+        <div class="who-is-youssef">
+            <h2>من هو يوسف مختار؟</h2>
+           
+        </div>
+        
+        <div class="work-grid">
+            <div class="work-card">
+                <h3>مبرمج</h3>
+                <p>بناء واجهات تفاعلية وألعاب تعتمد على تقنيات المتصفح الحديثة وبرمجة الأنظمة السحابية.</p>
+            </div>
+            <div class="work-card">
+                <h3>كاتب ومؤلف</h3>
+                <p>كتابة محتوى إبداعي يجمع بين الرؤية الفنية والمنطق الرقمي من خلال الكتب والمنشورات.</p>
+            </div>
+            <div class="work-card">
+                <h3>مدرب سباحة</h3>
+                <p>نقل الخبرات والمهارات الحركية الاحترافية في رياضة السباحة للأجيال الناشئة وتطوير أدائهم.</p>
+            </div>
+        </div>
+
+        <a href="lobby.html" class="btn-start">دخول معرض الألعاب</a>
+    </div>
+
+</body>
+</html>
